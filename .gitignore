@@ -1,18 +1,23 @@
+# 本机依赖和编译产物
 node_modules/
 build/
 __pycache__/
 *.py[cod]
-*.eml
 .DS_Store
+
+# 凭据与会话
 .env*
-*.log
 *.pem
 *.key
 *.p12
+credentials*
+storageState*
+
+# 邮件、调试记录与本地导出
+*.eml
+*.log
 *.sqlite*
 *.har
 *.zip
 *.png
 *.jpg
-credentials*
-storageState*

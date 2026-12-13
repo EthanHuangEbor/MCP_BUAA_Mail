@@ -7,7 +7,9 @@
   "scripts": {
     "setup": "node setup.mjs",
     "start": "node server.mjs",
-    "test": "node --test && /usr/bin/python3 -B -m unittest discover"
+    "test": "pnpm run test:node && pnpm run test:mail",
+    "test:node": "node --test",
+    "test:mail": "PYTHONPATH=src/mail /usr/bin/python3 -B -m unittest discover -s tests/mail"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

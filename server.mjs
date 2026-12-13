@@ -1,9 +1,9 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { mailboxPages, openMailbox } from './browser.mjs';
-import { checkSent } from './records.mjs';
-import { disconnect, invoke } from './bridge.mjs';
+import { mailboxPages, openMailbox } from './src/web/browser.mjs';
+import { checkSent } from './src/web/records.mjs';
+import { disconnect, invoke } from './src/mail/bridge.mjs';
 
 const server = new McpServer({ name: 'buaa-mail', version: '0.2.0' });
 let context;

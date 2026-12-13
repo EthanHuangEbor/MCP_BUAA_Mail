@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { classifyStatus } from './status.mjs';
+import { classifyStatus } from '../../src/web/status.mjs';
 
 const unknown = { read: 'unknown', delivery: 'unknown', evidence: [] };
 

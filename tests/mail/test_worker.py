@@ -1,6 +1,7 @@
 """Exercise local approval and session boundaries without a GUI or network."""
 import json
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import mail_worker as worker
@@ -8,6 +9,12 @@ import mail_worker as worker
 LOGIN = dict(approved=True, account='demo@buaa.edu.cn', password='test-only')
 SEND = dict(recipient='person@example.org', subject='示例', body='第一行\n第二行')
 ITEM = dict(id='45:7', subject='private-title', sender='private@example.org')
+
+
+class InstallationTests(unittest.TestCase):
+    def test_worker_uses_the_review_binary_built_by_setup(self):
+        repo = Path(__file__).resolve().parents[2]
+        self.assertEqual(worker.REVIEW_BINARY, repo / 'build' / 'Review')
 
 
 class WorkerTests(unittest.TestCase):

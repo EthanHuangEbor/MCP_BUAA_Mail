@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium } from 'playwright-core';
-import { checkSent } from './records.mjs';
+import { checkSent } from '../../src/web/records.mjs';
 
 let browser;
 before(async () => {

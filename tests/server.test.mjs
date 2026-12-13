@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
@@ -8,7 +9,8 @@ test('MCP stdio handshake, query constraints and logged-out state without starti
   const client = new Client({ name: 'mail-test', version: '1' });
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [fileURLToPath(new URL('./server.mjs', import.meta.url))],
+    args: [fileURLToPath(new URL('../server.mjs', import.meta.url))],
+    cwd: tmpdir(), // MCP clients can start the server from outside the checkout.
   });
   t.after(() => client.close());
   await client.connect(transport);

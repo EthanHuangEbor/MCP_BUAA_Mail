@@ -8,7 +8,7 @@ process.umask(0o077);
 mkdirSync('build', { recursive: true });
 execFileSync('/usr/bin/python3', ['-I', '-B', '-c', 'import sys; assert sys.version_info >= (3, 9)']);
 const output = 'build/Review-' + process.pid;
-execFileSync('/usr/bin/swiftc', ['-O', '-module-cache-path', 'build/modules', 'Review.swift', '-o', output],
+execFileSync('/usr/bin/swiftc', ['-O', '-module-cache-path', 'build/modules', 'src/macos/Review.swift', '-o', output],
   { stdio: 'inherit' });
 chmodSync(output, 0o700);
 renameSync(output, 'build/Review');

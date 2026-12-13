@@ -1,5 +1,7 @@
 # GitHub 调研与版本演进
 
+[返回首页](../README.md) · [使用指南](usage.md) · [开发与测试](development.md)
+
 2026-12-13 检索了 GitHub 公开仓库、README 及代码。查询包括 [buaa mail mcp](https://github.com/search?q=buaa+mail+mcp&type=repositories)、[北航邮箱 MCP](https://github.com/search?q=%22%E5%8C%97%E8%88%AA%E9%82%AE%E7%AE%B1%22+MCP+in%3Areadme&type=repositories)、`beihang mcp`、`"mail.buaa.edu.cn" mcp` 和 `coremail mcp`。发布前未找到同时实现北航读信、发信及站内阅读状态查询的公开 MCP。私有项目、尚未索引的项目及其他命名可能遗漏。
 
 | 相关项目 | 可核实的能力 | 对本项目的启发 |

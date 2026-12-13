@@ -8,17 +8,17 @@ import subprocess
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parent
-sys.path.append(str(ROOT))  # -I keeps the caller's working directory off the import path.
+MAIL_DIR = Path(__file__).resolve().parent
+REVIEW_BINARY = MAIL_DIR.parents[1] / 'build' / 'Review'
+sys.path.append(str(MAIL_DIR))  # -I keeps the caller's working directory off the import path.
 import mail_transport as mail
 
 
 def dialog(kind, title, detail, text=None):
-    binary = ROOT / 'build' / 'Review'
-    if not binary.is_file():
+    if not REVIEW_BINARY.is_file():
         raise mail.TransportError('请先在插件目录运行 node setup.mjs 编译本机确认窗口。')
     payload = json.dumps(dict(kind=kind, title=title, detail=detail, text=text)).encode()
-    proc = subprocess.run([str(binary)], input=payload, stdout=subprocess.PIPE,
+    proc = subprocess.run([str(REVIEW_BINARY)], input=payload, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL, timeout=50, check=True)
     return json.loads(proc.stdout)
 
